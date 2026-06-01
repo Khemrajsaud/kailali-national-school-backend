@@ -6,13 +6,14 @@ import {
   updateNotice,
   deleteNotice
 } from "../controllers/notic.js";
+import { requireAdmin } from "../middleware/adminAuth.js";
 
 const router = express.Router();
 
 router.get("/", getNotices);
 router.get("/:id", getNotice);
-router.post("/", createNotice);
-router.put("/:id", updateNotice);
-router.delete("/:id", deleteNotice);
+router.post("/", requireAdmin, createNotice);
+router.put("/:id", requireAdmin, updateNotice);
+router.delete("/:id", requireAdmin, deleteNotice);
 
 export default router;

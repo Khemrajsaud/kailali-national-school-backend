@@ -5,12 +5,13 @@ import {
   getGallery,
   deleteGalleryImage,
 } from "../controllers/gallary.js";
+import { requireAdmin } from "../middleware/adminAuth.js";
 
 const router = express.Router();
 
-router.post("/", upload.single("image"), createGalleryImage);
 router.get("/", getGallery);
-router.delete("/:id", deleteGalleryImage);
+router.post("/", requireAdmin, upload.single("image"), createGalleryImage);
+router.delete("/:id", requireAdmin, deleteGalleryImage);
 
 export default router;
 

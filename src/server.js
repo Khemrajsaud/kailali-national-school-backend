@@ -1,9 +1,9 @@
 
 import dotenv from 'dotenv';
-import app from './app.js';         
- 
 
 dotenv.config();
+
+const { default: app } = await import('./app.js');
 
 
 const PORT = process.env.PORT || 5000;

@@ -8,14 +8,15 @@ import {
   incrementViewCount,
   upload,
 } from "../controllers/news.js";
+import { requireAdmin } from "../middleware/adminAuth.js";
 
 const router = express.Router();
 
-router.post("/", upload.single("image"), createNews);
 router.get("/:id", getNewsById);
 router.get("/", getAllNews);
-router.put("/:id", upload.single("image"), updateNews);
-router.delete("/:id", deleteNews);
+router.post("/", requireAdmin, upload.single("image"), createNews);
+router.put("/:id", requireAdmin, upload.single("image"), updateNews);
+router.delete("/:id", requireAdmin, deleteNews);
 router.patch("/:id/view", incrementViewCount);
 
 export default router;
